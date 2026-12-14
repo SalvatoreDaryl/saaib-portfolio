@@ -16,7 +16,7 @@ addEventListener(
     S.sx = (e.clientX - r.left - (r.width - W * k) * op) / k;
     S.sy = (e.clientY - r.top - (r.height - H * k) * 0.88) / k;
   },
-  { passive: true },
+  { capture: true, passive: true },
 );
 const off = () => [0, 0];
 const lay = (img, f) => {

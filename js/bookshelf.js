@@ -1,6 +1,7 @@
 /* Saaib portfolio - interactive cabin bookshelf & full-screen arched bookshelf scene
    Classic script: top-level names are shared with the other files in js/ (load order is set in index.html). */
 
+const CABIN_SHELF_BOX = { x: 6, y: 20, w: 60, h: 112 };
 const CABIN_SHELF_Y = [58, 92, 126];
 const CABIN_SHELF_BOUNDS = [
   { x0: 19, x1: 30 },
@@ -21,6 +22,7 @@ const FULL_BOOK_SLOTS = [
 const shelfState = {
   selected: 0,
   hovered: -1,
+  hoveredCab: false,
   anims: PROJECTS.map(() => 0),
   cabinRects: PROJECTS.map(() => ({ x: 0, y: 0, w: 6, h: 14 })),
   fullRects: PROJECTS.map(() => ({ x: 0, y: 0, w: 12, h: 30 })),
@@ -358,10 +360,19 @@ function drawBookSprite(p, r, lift, isSelected, isHovered, t, detailed) {
 }
 
 function drawBookshelf(t, dt) {
+  if (shelfState.hoveredCab && cur !== "projects") {
+    const b = CABIN_SHELF_BOX;
+    ctx.globalAlpha = 0.75 + 0.25 * Math.sin(t * 6);
+    R("#ffd27a", b.x - 1, b.y - 1, b.w + 2, 1);
+    R("#ffd27a", b.x - 1, b.y, 1, b.h);
+    R("#ffd27a", b.x + b.w, b.y, 1, b.h);
+    R("#ffd27a", b.x - 1, b.y + b.h, b.w + 2, 1);
+    ctx.globalAlpha = 1;
+  }
   drawCabinShelfProps(t);
   PROJECTS.forEach((p, idx) => {
     const r = shelfState.cabinRects[idx];
-    const isHovered = shelfState.hovered === idx;
+    const isHovered = cur === "projects" && shelfState.hovered === idx;
     const target = isHovered ? 1 : 0;
     if (reduce) shelfState.anims[idx] = target;
     else shelfState.anims[idx] += (target - shelfState.anims[idx]) * Math.min(1, (dt || 0.016) * 14);
@@ -460,38 +471,53 @@ function stepBook(delta) {
   selectBook(shelfState.selected + delta, true);
 }
 
+function hitTestCabinShelf(sx, sy) {
+  if (Number.isNaN(sx) || Number.isNaN(sy)) return false;
+  const b = CABIN_SHELF_BOX;
+  return sx >= b.x && sx <= b.x + b.w && sy >= b.y && sy <= b.y + b.h;
+}
+
 cv.addEventListener("pointermove", () => {
   if (view !== "hub" || busy || bookOpen) {
-    if (shelfState.hovered !== -1) {
-      shelfState.hovered = -1;
-      cv.style.cursor = "";
-    }
+    shelfState.hovered = -1;
+    shelfState.hoveredCab = false;
     return;
   }
-  const hit = getBookAt(S.sx, S.sy);
-  if (hit !== shelfState.hovered) {
-    shelfState.hovered = hit;
-    cv.style.cursor = hit >= 0 ? "pointer" : "";
+  if (cur === "projects") {
+    shelfState.hoveredCab = false;
+    const hit = getBookAt(S.sx, S.sy);
+    if (hit !== shelfState.hovered) {
+      shelfState.hovered = hit;
+      cv.style.cursor = hit >= 0 ? "pointer" : "";
+    }
+  } else if (cur !== "skills") {
+    shelfState.hovered = -1;
+    const cHit = hitTestCabinShelf(S.sx, S.sy);
+    if (cHit !== shelfState.hoveredCab) {
+      shelfState.hoveredCab = cHit;
+      if (cHit) cv.style.cursor = "pointer";
+      else if (typeof playerState === "undefined" || !playerState.hoveredCab) cv.style.cursor = "";
+    }
   }
 });
 
 cv.addEventListener("pointerleave", () => {
   shelfState.hovered = -1;
+  shelfState.hoveredCab = false;
   cv.style.cursor = "";
 });
 
 cv.addEventListener("click", () => {
   if (view !== "hub" || busy || bookOpen) return;
-  const hit = getBookAt(S.sx, S.sy);
-  if (hit >= 0) {
-    if (cur !== "projects") {
+  if (cur === "projects") {
+    const hit = getBookAt(S.sx, S.sy);
+    if (hit >= 0) {
       selectBook(hit, true);
-      switchSectionWithIris("projects");
-      return;
+      if (typeof openBook === "function") openBook(hit);
     }
-    selectBook(hit, true);
-    if (typeof openBook === "function") {
-      openBook(hit);
+  } else if (cur !== "skills") {
+    if (hitTestCabinShelf(S.sx, S.sy)) {
+      switchSectionWithIris("projects");
     }
   }
 });

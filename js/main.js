@@ -3,7 +3,7 @@
 
 $("#start").onclick = () => go(null, true);
 $("#back").onclick = () => {
-  if (cur === "projects") switchSectionWithIris(null);
+  if (cur === "projects" || cur === "skills") switchSectionWithIris(null);
   else toTitle();
 };
 
@@ -68,6 +68,36 @@ addEventListener("keydown", (e) => {
     }
   }
 
+  if (view === "hub" && cur === "skills") {
+    const inTabs = a && a.closest && a.closest("#tabs");
+    if (!inTabs && a !== $("#back")) {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepDisc(-1);
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stepDisc(1);
+        return;
+      }
+      if (e.key === "ArrowUp") {
+        e.preventDefault();
+        stepTrack(-1);
+        return;
+      }
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        stepTrack(1);
+        return;
+      }
+    } else if (inTabs && e.key === "ArrowDown") {
+      e.preventDefault();
+      $("#disc-tracks").focus();
+      return;
+    }
+  }
+
   if (e.key.startsWith("Arrow")) {
     e.preventDefault();
     const d = /Down|Right/.test(e.key) ? 1 : -1;
@@ -81,7 +111,7 @@ addEventListener("keydown", (e) => {
     return;
   }
   if (e.key === "Escape" && view === "hub") {
-    if (cur === "projects") switchSectionWithIris(null);
+    if (cur === "projects" || cur === "skills") switchSectionWithIris(null);
     else toTitle();
     return;
   }
@@ -100,7 +130,8 @@ function route() {
   if (SECT[k]) {
     if (view === "hub") {
       if (cur !== k) {
-        if (k === "projects" || cur === "projects") switchSectionWithIris(k);
+        if (k === "projects" || cur === "projects" || k === "skills" || cur === "skills")
+          switchSectionWithIris(k);
         else openSection(k);
       }
     } else go(k, false);

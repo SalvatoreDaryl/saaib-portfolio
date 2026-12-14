@@ -338,11 +338,14 @@ body.leaving #credit {
 body.shelf-mode .dlg {
   display: none;
 }
-body.shelf-mode .bar {
+body.shelf-mode .bar,
+body.skills-mode .bar {
   pointer-events: none;
 }
 body.shelf-mode #back,
-body.shelf-mode #tabs {
+body.shelf-mode #tabs,
+body.skills-mode #back,
+body.skills-mode #tabs {
   pointer-events: auto;
   opacity: 0.28;
   transition: opacity 0.25s ease, padding 0.25s ease;
@@ -350,17 +353,23 @@ body.shelf-mode #tabs {
 body.shelf-mode #back:hover,
 body.shelf-mode #back:focus-visible,
 body.shelf-mode #tabs:hover,
-body.shelf-mode #tabs:focus-within {
+body.shelf-mode #tabs:focus-within,
+body.skills-mode #back:hover,
+body.skills-mode #back:focus-visible,
+body.skills-mode #tabs:hover,
+body.skills-mode #tabs:focus-within {
   opacity: 1;
 }
-body.shelf-mode #back {
+body.shelf-mode #back,
+body.skills-mode #back {
   display: inline-flex;
   align-items: center;
   padding: 8px 10px;
   font-size: 10px;
   min-width: 36px;
 }
-body.shelf-mode #back .back-txt {
+body.shelf-mode #back .back-txt,
+body.skills-mode #back .back-txt {
   display: inline-block;
   overflow: hidden;
   white-space: pre;
@@ -369,30 +378,39 @@ body.shelf-mode #back .back-txt {
   transition: max-width 0.25s ease, opacity 0.2s ease;
 }
 body.shelf-mode #back:hover,
-body.shelf-mode #back:focus-visible {
+body.shelf-mode #back:focus-visible,
+body.skills-mode #back:hover,
+body.skills-mode #back:focus-visible {
   padding: 10px 14px;
 }
 body.shelf-mode #back:hover .back-txt,
-body.shelf-mode #back:focus-visible .back-txt {
+body.shelf-mode #back:focus-visible .back-txt,
+body.skills-mode #back:hover .back-txt,
+body.skills-mode #back:focus-visible .back-txt {
   max-width: 90px;
   opacity: 1;
 }
-body.shelf-mode #tabs {
+body.shelf-mode #tabs,
+body.skills-mode #tabs {
   padding: 4px;
 }
-body.shelf-mode #tabs .list {
+body.shelf-mode #tabs .list,
+body.skills-mode #tabs .list {
   gap: 2px;
 }
-body.shelf-mode #tabs .mi {
+body.shelf-mode #tabs .mi,
+body.skills-mode #tabs .mi {
   padding: 6px;
   min-height: 30px;
   gap: 0;
   transition: padding 0.25s ease, gap 0.25s ease;
 }
-body.shelf-mode #tabs .mi .ar {
+body.shelf-mode #tabs .mi .ar,
+body.skills-mode #tabs .mi .ar {
   display: none;
 }
-body.shelf-mode #tabs .mi span {
+body.shelf-mode #tabs .mi span,
+body.skills-mode #tabs .mi span {
   display: inline-block;
   overflow: hidden;
   white-space: nowrap;
@@ -400,23 +418,147 @@ body.shelf-mode #tabs .mi span {
   opacity: 0;
   transition: max-width 0.25s ease, opacity 0.2s ease;
 }
-body.shelf-mode #tabs .mi .ic {
+body.shelf-mode #tabs .mi .ic,
+body.skills-mode #tabs .mi .ic {
   width: 20px;
   height: 20px;
 }
 body.shelf-mode #tabs:hover,
-body.shelf-mode #tabs:focus-within {
+body.shelf-mode #tabs:focus-within,
+body.skills-mode #tabs:hover,
+body.skills-mode #tabs:focus-within {
   padding: 6px;
 }
 body.shelf-mode #tabs:hover .mi,
-body.shelf-mode #tabs:focus-within .mi {
+body.shelf-mode #tabs:focus-within .mi,
+body.skills-mode #tabs:hover .mi,
+body.skills-mode #tabs:focus-within .mi {
   padding: 6px 10px;
   gap: 8px;
 }
 body.shelf-mode #tabs:hover .mi span,
-body.shelf-mode #tabs:focus-within .mi span {
+body.shelf-mode #tabs:focus-within .mi span,
+body.skills-mode #tabs:hover .mi span,
+body.skills-mode #tabs:focus-within .mi span {
   max-width: 110px;
   opacity: 1;
+}
+body.skills-mode .dlg {
+  display: none;
+}
+
+/* ===== Skills Vinyl Player Tracklist Panel ===== */
+#skills-panel {
+  align-self: flex-end;
+  width: min(460px, 100%);
+  max-height: min(540px, 78vh);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: auto;
+  margin-top: auto;
+}
+.disc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.disc-tab {
+  font: inherit;
+  font-size: 8px;
+  color: var(--paper);
+  background: #1c1333;
+  border: 2px solid #453366;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+.disc-tab:hover,
+.disc-tab:focus-visible {
+  border-color: var(--disc-col, var(--gold));
+  color: var(--disc-col, var(--gold));
+  outline: 0;
+}
+.disc-tab.on {
+  background: #2b1d47;
+  border-color: var(--disc-col, var(--gold));
+  color: var(--disc-col, var(--gold));
+}
+.disc-head {
+  display: grid;
+  gap: 6px;
+  border-bottom: 2px solid #352852;
+  padding-bottom: 10px;
+}
+#disc-code {
+  font-size: 7px;
+  color: var(--disc-col, var(--teal));
+  letter-spacing: 0.14em;
+}
+#disc-title {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--gold);
+}
+#disc-sub {
+  font-size: 8px;
+  line-height: 1.7;
+  color: #b7add4;
+}
+.disc-tracks {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  overflow-y: auto;
+  max-height: min(340px, 48vh);
+  padding-right: 4px;
+  outline: 0;
+}
+.disc-track {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 8px;
+  align-items: start;
+  padding: 8px 10px;
+  background: #160f29;
+  border: 2px solid #31244f;
+  cursor: pointer;
+}
+.disc-track:hover,
+.disc-track.on {
+  background: #231840;
+  border-color: var(--disc-col, var(--gold));
+}
+.trk-no {
+  font-size: 8px;
+  color: var(--disc-col, var(--teal));
+  padding-top: 2px;
+}
+.disc-track b {
+  display: block;
+  font-weight: 400;
+  font-size: 9px;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+.disc-track span:last-child {
+  display: block;
+  font-size: 8px;
+  line-height: 1.7;
+  color: var(--paper);
+}
+.disc-hint {
+  font-size: 7px;
+  color: #8f84b0;
+  line-height: 1.6;
+}
+@media (max-width: 820px) {
+  #skills-panel {
+    align-self: center;
+    margin-top: auto;
+    margin-bottom: 0;
+    max-height: 46vh;
+  }
 }
 body.shelf-mode #shelf-hud {
   display: flex;

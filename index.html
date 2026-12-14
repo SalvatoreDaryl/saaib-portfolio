@@ -69,6 +69,16 @@
         <button id="hud-open" class="shelf-btn is-primary" type="button">OPEN</button>
         <button id="hud-next" class="shelf-btn" type="button" aria-label="Next book">&gt;</button>
       </div>
+      <aside id="skills-panel" class="panel" hidden aria-live="polite">
+        <div class="disc-tabs" id="disc-tabs" role="tablist" aria-label="Skill discs"></div>
+        <div class="disc-head">
+          <span id="disc-code">SIDE A</span>
+          <h3 id="disc-title">TECHNICAL SKILLS</h3>
+          <p id="disc-sub"></p>
+        </div>
+        <ul id="disc-tracks" class="disc-tracks" tabindex="0"></ul>
+        <p class="disc-hint">LEFT/RIGHT: CHANGE DISC • UP/DOWN OR SCROLL: TRACKS</p>
+      </aside>
     </section>
 
     <div id="book-stage" hidden role="dialog" aria-modal="true" aria-labelledby="book-title">
@@ -137,6 +147,7 @@
     <script src="js/config.js"></script>
     <script src="js/content.js"></script>
     <script src="js/projects-data.js"></script>
+    <script src="js/skills-data.js"></script>
     <script src="js/pixel-utils.js"></script>
     <script src="js/world.js"></script>
     <script src="js/state.js"></script>
@@ -144,6 +155,7 @@
     <script src="js/cat.js"></script>
     <script src="js/cabin.js"></script>
     <script src="js/bookshelf.js"></script>
+    <script src="js/skills-player.js"></script>
     <script src="js/interior.js"></script>
     <script src="js/render.js"></script>
     <script src="js/book-view.js"></script>

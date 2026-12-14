@@ -5,7 +5,9 @@ const paint = (t, dt) =>
   typeof view !== "undefined" && view === "hub"
     ? typeof cur !== "undefined" && cur === "projects" && typeof drawShelfScene === "function"
       ? drawShelfScene(t, dt)
-      : drawIn(t, dt)
+      : typeof cur !== "undefined" && cur === "skills" && typeof drawPlayerScene === "function"
+        ? drawPlayerScene(t, dt)
+        : drawIn(t, dt)
     : draw(t, dt);
 let last = 0;
 function draw(t, dt) {

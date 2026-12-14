@@ -29,7 +29,8 @@ function MenuItem(k) {
   b.setAttribute("aria-label", SECT[k].label);
   b.onclick = () => {
     if (view === "title") go(k, false);
-    else if (k === "projects" || cur === "projects") switchSectionWithIris(k);
+    else if (k === "projects" || cur === "projects" || k === "skills" || cur === "skills")
+      switchSectionWithIris(k);
     else openSection(k);
   };
   return b;
@@ -90,6 +91,59 @@ function syncBookshelfPrompt() {
   [...dots.children].forEach((b, i) => b.classList.toggle("on", i === idx));
 }
 
+function renderSkillsPlayerUI() {
+  const panel = $("#skills-panel");
+  if (!panel || typeof SKILL_DISCS === "undefined" || !SKILL_DISCS.length) return;
+  const idx = typeof playerState !== "undefined" ? playerState.disc : 0;
+  const tIdx = typeof playerState !== "undefined" ? playerState.track : 0;
+  const d = SKILL_DISCS[idx] || SKILL_DISCS[0];
+
+  panel.style.setProperty("--disc-col", d.color);
+  $("#disc-code").textContent = d.code;
+  $("#disc-title").textContent = d.title;
+  $("#disc-sub").textContent = d.subtitle;
+
+  const tabs = $("#disc-tabs");
+  if (tabs.childElementCount !== SKILL_DISCS.length) {
+    tabs.textContent = "";
+    SKILL_DISCS.forEach((disc, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "disc-tab";
+      b.setAttribute("role", "tab");
+      b.textContent = disc.short;
+      b.onclick = () => {
+        if (typeof selectDisc === "function") selectDisc(i);
+      };
+      tabs.append(b);
+    });
+  }
+  [...tabs.children].forEach((b, i) => {
+    b.classList.toggle("on", i === idx);
+    b.setAttribute("aria-selected", String(i === idx));
+  });
+
+  const ul = $("#disc-tracks");
+  ul.textContent = "";
+  d.tracks.forEach((tr, i) => {
+    const li = document.createElement("li");
+    li.className = "disc-track" + (i === tIdx ? " on" : "");
+    li.innerHTML = `<span class="trk-no">${String(i + 1).padStart(2, "0")}</span><div><b></b><span></span></div>`;
+    $("b", li).textContent = tr.name;
+    $("span:last-child", li).textContent = tr.detail;
+    li.onclick = () => {
+      playerState.track = i;
+      renderSkillsPlayerUI();
+    };
+    ul.append(li);
+  });
+
+  const activeLi = ul.children[tIdx];
+  if (activeLi && activeLi.scrollIntoView) {
+    activeLi.scrollIntoView({ block: "nearest" });
+  }
+}
+
 function openSection(k) {
   cur = k;
   const d = $(".dlg"),
@@ -102,7 +156,9 @@ function openSection(k) {
     .forEach((b) => b.classList.toggle("on", b.dataset.k === k));
 
   if (k === "projects") {
+    body.classList.remove("skills-mode");
     body.classList.add("shelf-mode");
+    $("#skills-panel").hidden = true;
     $("#back .back-txt").textContent = " CABIN";
     $("#back").title = "Back to Cabin";
     $("#back").setAttribute("aria-label", "Back to Cabin");
@@ -117,7 +173,25 @@ function openSection(k) {
     return;
   }
 
-  body.classList.remove("shelf-mode");
+  if (k === "skills") {
+    body.classList.remove("shelf-mode");
+    body.classList.add("skills-mode");
+    shelfUi.hidden = true;
+    $("#skills-panel").hidden = false;
+    $("#back .back-txt").textContent = " CABIN";
+    $("#back").title = "Back to Cabin";
+    $("#back").setAttribute("aria-label", "Back to Cabin");
+    if (typeof selectDisc === "function") selectDisc(playerState.disc || 0);
+    renderSkillsPlayerUI();
+    $("#disc-tracks").focus({ preventScroll: true });
+    try {
+      if (location.hash !== "#skills") location.hash = "skills";
+    } catch (e) {}
+    return;
+  }
+
+  body.classList.remove("shelf-mode", "skills-mode");
+  $("#skills-panel").hidden = true;
   $("#back .back-txt").textContent = " TITLE";
   $("#back").title = "Back to Title";
   $("#back").setAttribute("aria-label", "Back to Title");
@@ -162,7 +236,7 @@ function enter(k) {
   ["#title", "#qa", "#credit"].forEach((s) => ($(s).hidden = true));
   $("#hub").hidden = false;
   openSection(k);
-  if (k !== "projects") $("#back").focus({ preventScroll: true });
+  if (k !== "projects" && k !== "skills") $("#back").focus({ preventScroll: true });
 }
 function leave() {
   if (typeof bookOpen !== "undefined" && bookOpen) {
@@ -176,7 +250,7 @@ function leave() {
   dT = dOpen = 0;
   S.face = -1;
   if (reduce) paint(3, 0);
-  body.classList.remove("hub", "shelf-mode");
+  body.classList.remove("hub", "shelf-mode", "skills-mode");
   ["#title", "#qa", "#credit"].forEach((s) => ($(s).hidden = false));
   $("#hub").hidden = true;
   try {

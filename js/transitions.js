@@ -9,6 +9,14 @@ function cabinShelfPos() {
     r.top + (r.height - H * s) * 0.88 + 76 * s,
   ];
 }
+function cabinPlayerPos() {
+  const r = cv.getBoundingClientRect(),
+    s = Math.max(r.width / W, r.height / H);
+  return [
+    r.left + (r.width - W * s) * op + 105 * s,
+    r.top + (r.height - H * s) * 0.88 + 118 * s,
+  ];
+}
 function heroPos() {
   const r = cv.getBoundingClientRect(),
     s = Math.max(r.width / W, r.height / H);
@@ -70,7 +78,8 @@ function run(fn, pos) {
 function switchSectionWithIris(k) {
   if (busy || view !== "hub" || cur === k) return;
   busy = true;
-  run(() => openSection(k), cabinShelfPos());
+  const pos = k === "skills" || cur === "skills" ? cabinPlayerPos() : cabinShelfPos();
+  run(() => openSection(k), pos);
 }
 function go(k) {
   if (busy || view !== "title") return;
