@@ -29,7 +29,16 @@ function MenuItem(k) {
   b.setAttribute("aria-label", SECT[k].label);
   b.onclick = () => {
     if (view === "title") go(k, false);
-    else if (k === "projects" || cur === "projects" || k === "skills" || cur === "skills")
+    else if (
+      k === "projects" ||
+      cur === "projects" ||
+      k === "skills" ||
+      cur === "skills" ||
+      k === "about" ||
+      cur === "about" ||
+      k === "contact" ||
+      cur === "contact"
+    )
       switchSectionWithIris(k);
     else openSection(k);
   };
@@ -156,9 +165,11 @@ function openSection(k) {
     .forEach((b) => b.classList.toggle("on", b.dataset.k === k));
 
   if (k === "projects") {
-    body.classList.remove("skills-mode");
+    body.classList.remove("skills-mode", "about-mode", "contact-mode");
     body.classList.add("shelf-mode");
     $("#skills-panel").hidden = true;
+    $("#album-stage").hidden = true;
+    $("#contact-stage").hidden = true;
     $("#back .back-txt").textContent = " CABIN";
     $("#back").title = "Back to Cabin";
     $("#back").setAttribute("aria-label", "Back to Cabin");
@@ -174,9 +185,11 @@ function openSection(k) {
   }
 
   if (k === "skills") {
-    body.classList.remove("shelf-mode");
+    body.classList.remove("shelf-mode", "about-mode", "contact-mode");
     body.classList.add("skills-mode");
     shelfUi.hidden = true;
+    $("#album-stage").hidden = true;
+    $("#contact-stage").hidden = true;
     $("#skills-panel").hidden = false;
     $("#back .back-txt").textContent = " CABIN";
     $("#back").title = "Back to Cabin";
@@ -190,8 +203,47 @@ function openSection(k) {
     return;
   }
 
-  body.classList.remove("shelf-mode", "skills-mode");
+  if (k === "about") {
+    body.classList.remove("shelf-mode", "skills-mode", "contact-mode");
+    body.classList.add("about-mode");
+    shelfUi.hidden = true;
+    $("#skills-panel").hidden = true;
+    $("#contact-stage").hidden = true;
+    $("#album-stage").hidden = false;
+    $("#back .back-txt").textContent = " CABIN";
+    $("#back").title = "Back to Cabin";
+    $("#back").setAttribute("aria-label", "Back to Cabin");
+    if (typeof renderAlbumUI === "function") renderAlbumUI();
+    $("#album-next").focus({ preventScroll: true });
+    try {
+      if (location.hash !== "#about") location.hash = "about";
+    } catch (e) {}
+    return;
+  }
+
+  if (k === "contact") {
+    body.classList.remove("shelf-mode", "skills-mode", "about-mode");
+    body.classList.add("contact-mode");
+    shelfUi.hidden = true;
+    $("#skills-panel").hidden = true;
+    $("#album-stage").hidden = true;
+    $("#contact-stage").hidden = false;
+    $("#back .back-txt").textContent = " CABIN";
+    $("#back").title = "Back to Cabin";
+    $("#back").setAttribute("aria-label", "Back to Cabin");
+    if (typeof renderContactUI === "function") renderContactUI();
+    const firstPb = $("#pb-list .pb-entry");
+    if (firstPb) firstPb.focus({ preventScroll: true });
+    try {
+      if (location.hash !== "#contact") location.hash = "contact";
+    } catch (e) {}
+    return;
+  }
+
+  body.classList.remove("shelf-mode", "skills-mode", "about-mode", "contact-mode");
   $("#skills-panel").hidden = true;
+  $("#album-stage").hidden = true;
+  $("#contact-stage").hidden = true;
   $("#back .back-txt").textContent = " TITLE";
   $("#back").title = "Back to Title";
   $("#back").setAttribute("aria-label", "Back to Title");
@@ -236,7 +288,8 @@ function enter(k) {
   ["#title", "#qa", "#credit"].forEach((s) => ($(s).hidden = true));
   $("#hub").hidden = false;
   openSection(k);
-  if (k !== "projects" && k !== "skills") $("#back").focus({ preventScroll: true });
+  if (k !== "projects" && k !== "skills" && k !== "about" && k !== "contact")
+    $("#back").focus({ preventScroll: true });
 }
 function leave() {
   if (typeof bookOpen !== "undefined" && bookOpen) {
@@ -250,7 +303,7 @@ function leave() {
   dT = dOpen = 0;
   S.face = -1;
   if (reduce) paint(3, 0);
-  body.classList.remove("hub", "shelf-mode", "skills-mode");
+  body.classList.remove("hub", "shelf-mode", "skills-mode", "about-mode", "contact-mode");
   ["#title", "#qa", "#credit"].forEach((s) => ($(s).hidden = false));
   $("#hub").hidden = true;
   try {

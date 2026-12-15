@@ -101,6 +101,8 @@ function drawIn(t, dt) {
     hero(t, 124, 160);
     if (typeof drawBookshelf === "function") drawBookshelf(t, dt);
     if (typeof drawCabinPlayer === "function") drawCabinPlayer(t);
+    if (typeof drawCabinMantle === "function") drawCabinMantle(t);
+    if (typeof drawCabinPhone === "function") drawCabinPhone(t);
     if (!reduce) {
       MOTES.forEach((m) => {
         ctx.globalAlpha = 0.35 + 0.35 * Math.sin(t + m.p);

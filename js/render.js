@@ -7,7 +7,11 @@ const paint = (t, dt) =>
       ? drawShelfScene(t, dt)
       : typeof cur !== "undefined" && cur === "skills" && typeof drawPlayerScene === "function"
         ? drawPlayerScene(t, dt)
-        : drawIn(t, dt)
+        : typeof cur !== "undefined" && cur === "about" && typeof drawAboutScene === "function"
+          ? drawAboutScene(t, dt)
+          : typeof cur !== "undefined" && cur === "contact" && typeof drawContactScene === "function"
+            ? drawContactScene(t, dt)
+            : drawIn(t, dt)
     : draw(t, dt);
 let last = 0;
 function draw(t, dt) {

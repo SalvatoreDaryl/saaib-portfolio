@@ -17,6 +17,22 @@ function cabinPlayerPos() {
     r.top + (r.height - H * s) * 0.88 + 118 * s,
   ];
 }
+function cabinMantlePos() {
+  const r = cv.getBoundingClientRect(),
+    s = Math.max(r.width / W, r.height / H);
+  return [
+    r.left + (r.width - W * s) * op + 188 * s,
+    r.top + (r.height - H * s) * 0.88 + 46 * s,
+  ];
+}
+function cabinPhonePos() {
+  const r = cv.getBoundingClientRect(),
+    s = Math.max(r.width / W, r.height / H);
+  return [
+    r.left + (r.width - W * s) * op + 267 * s,
+    r.top + (r.height - H * s) * 0.88 + 118 * s,
+  ];
+}
 function heroPos() {
   const r = cv.getBoundingClientRect(),
     s = Math.max(r.width / W, r.height / H);
@@ -78,7 +94,14 @@ function run(fn, pos) {
 function switchSectionWithIris(k) {
   if (busy || view !== "hub" || cur === k) return;
   busy = true;
-  const pos = k === "skills" || cur === "skills" ? cabinPlayerPos() : cabinShelfPos();
+  const pos =
+    k === "skills" || cur === "skills"
+      ? cabinPlayerPos()
+      : k === "about" || cur === "about"
+        ? cabinMantlePos()
+        : k === "contact" || cur === "contact"
+          ? cabinPhonePos()
+          : cabinShelfPos();
   run(() => openSection(k), pos);
 }
 function go(k) {

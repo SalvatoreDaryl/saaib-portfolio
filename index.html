@@ -79,6 +79,61 @@
         <ul id="disc-tracks" class="disc-tracks" tabindex="0"></ul>
         <p class="disc-hint">LEFT/RIGHT: CHANGE DISC • UP/DOWN OR SCROLL: TRACKS</p>
       </aside>
+      <div id="album-stage" hidden aria-live="polite">
+        <div id="album-book">
+          <div class="album-ribbon" aria-hidden="true"></div>
+          <div class="album-pages">
+            <section class="album-page album-left">
+              <header class="page-head">
+                <span id="album-page-no" class="album-no">PAGE 01 / 03</span>
+                <span id="album-tag" class="album-tag">INTRODUCTION</span>
+              </header>
+              <div class="polaroid">
+                <div class="polaroid-tape" aria-hidden="true"></div>
+                <div id="album-photo" class="polaroid-frame"></div>
+                <p id="album-caption" class="polaroid-cap"></p>
+              </div>
+              <h2 id="album-title">HELLO, I'M SAAIB</h2>
+            </section>
+            <div class="album-crease" aria-hidden="true"></div>
+            <section class="album-page album-right">
+              <h3 id="album-heading">PLAYER PROFILE</h3>
+              <p id="album-body" class="album-text"></p>
+              <ul id="album-notes" class="album-notes"></ul>
+            </section>
+          </div>
+          <footer class="album-footer">
+            <button id="album-prev" class="album-btn" type="button">&lt; PREV</button>
+            <span id="album-counter" class="album-counter">01 / 03</span>
+            <button id="album-next" class="album-btn is-primary" type="button">NEXT &gt;</button>
+          </footer>
+        </div>
+      </div>
+      <div id="contact-stage" hidden aria-live="polite">
+        <div id="contact-book">
+          <div class="pb-tabs" aria-hidden="true">
+            <span>A-F</span><span>G-M</span><span>N-Z</span>
+          </div>
+          <div class="pb-pages">
+            <section class="pb-page pb-left">
+              <header class="pb-head">
+                <span class="pb-kicker">DIRECTORY</span>
+                <h2 id="pb-title">PHONE BOOK</h2>
+              </header>
+              <p id="pb-sub" class="pb-sub"></p>
+              <div class="pb-card">
+                <span class="pb-lbl">LISTED UNDER</span>
+                <strong id="pb-owner">SAAIB — CREATIVE DEVELOPER</strong>
+              </div>
+              <p class="pb-hint">CLICK ANY LINE TO OPEN • UP/DOWN + ENTER</p>
+            </section>
+            <div class="album-crease" aria-hidden="true"></div>
+            <section class="pb-page pb-right">
+              <ul id="pb-list" class="pb-list"></ul>
+            </section>
+          </div>
+        </div>
+      </div>
     </section>
 
     <div id="book-stage" hidden role="dialog" aria-modal="true" aria-labelledby="book-title">
@@ -148,6 +203,8 @@
     <script src="js/content.js"></script>
     <script src="js/projects-data.js"></script>
     <script src="js/skills-data.js"></script>
+    <script src="js/about-data.js"></script>
+    <script src="js/contact-data.js"></script>
     <script src="js/pixel-utils.js"></script>
     <script src="js/world.js"></script>
     <script src="js/state.js"></script>
@@ -156,6 +213,8 @@
     <script src="js/cabin.js"></script>
     <script src="js/bookshelf.js"></script>
     <script src="js/skills-player.js"></script>
+    <script src="js/about-album.js"></script>
+    <script src="js/contact-phone.js"></script>
     <script src="js/interior.js"></script>
     <script src="js/render.js"></script>
     <script src="js/book-view.js"></script>

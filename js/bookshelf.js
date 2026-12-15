@@ -490,13 +490,18 @@ cv.addEventListener("pointermove", () => {
       shelfState.hovered = hit;
       cv.style.cursor = hit >= 0 ? "pointer" : "";
     }
-  } else if (cur !== "skills") {
+  } else if (cur !== "skills" && cur !== "about" && cur !== "contact") {
     shelfState.hovered = -1;
     const cHit = hitTestCabinShelf(S.sx, S.sy);
     if (cHit !== shelfState.hoveredCab) {
       shelfState.hoveredCab = cHit;
       if (cHit) cv.style.cursor = "pointer";
-      else if (typeof playerState === "undefined" || !playerState.hoveredCab) cv.style.cursor = "";
+      else if (
+        (typeof playerState === "undefined" || !playerState.hoveredCab) &&
+        (typeof albumState === "undefined" || !albumState.hoveredCab) &&
+        (typeof phoneState === "undefined" || !phoneState.hoveredCab)
+      )
+        cv.style.cursor = "";
     }
   }
 });
@@ -515,7 +520,7 @@ cv.addEventListener("click", () => {
       selectBook(hit, true);
       if (typeof openBook === "function") openBook(hit);
     }
-  } else if (cur !== "skills") {
+  } else if (cur !== "skills" && cur !== "about" && cur !== "contact") {
     if (hitTestCabinShelf(S.sx, S.sy)) {
       switchSectionWithIris("projects");
     }

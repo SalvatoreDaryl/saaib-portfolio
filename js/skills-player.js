@@ -262,12 +262,17 @@ cv.addEventListener("pointermove", () => {
       playerState.hoveredDisc = dHit;
       cv.style.cursor = dHit >= 0 ? "pointer" : "";
     }
-  } else if (cur !== "projects") {
+  } else if (cur !== "projects" && cur !== "about" && cur !== "contact") {
     const cHit = hitTestCabinPlayer(S.sx, S.sy);
     if (cHit !== playerState.hoveredCab) {
       playerState.hoveredCab = cHit;
       if (cHit) cv.style.cursor = "pointer";
-      else if (typeof shelfState === "undefined" || !shelfState.hoveredCab) cv.style.cursor = "";
+      else if (
+        (typeof shelfState === "undefined" || !shelfState.hoveredCab) &&
+        (typeof albumState === "undefined" || !albumState.hoveredCab) &&
+        (typeof phoneState === "undefined" || !phoneState.hoveredCab)
+      )
+        cv.style.cursor = "";
     }
   }
 });
@@ -277,7 +282,7 @@ cv.addEventListener("click", () => {
   if (cur === "skills") {
     const dHit = hitTestCrateDisc(S.sx, S.sy);
     if (dHit >= 0) selectDisc(dHit);
-  } else if (cur !== "projects") {
+  } else if (cur !== "projects" && cur !== "about" && cur !== "contact") {
     if (hitTestCabinPlayer(S.sx, S.sy)) {
       switchSectionWithIris("skills");
     }

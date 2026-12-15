@@ -3,9 +3,12 @@
 
 $("#start").onclick = () => go(null, true);
 $("#back").onclick = () => {
-  if (cur === "projects" || cur === "skills") switchSectionWithIris(null);
+  if (cur === "projects" || cur === "skills" || cur === "about" || cur === "contact")
+    switchSectionWithIris(null);
   else toTitle();
 };
+$("#album-prev").onclick = () => stepAlbumPage(-1);
+$("#album-next").onclick = () => stepAlbumPage(1);
 
 $("#shelf-prev-btn").onclick = () => stepBook(-1);
 $("#shelf-next-btn").onclick = () => stepBook(1);
@@ -98,6 +101,47 @@ addEventListener("keydown", (e) => {
     }
   }
 
+  if (view === "hub" && cur === "about") {
+    const inTabs = a && a.closest && a.closest("#tabs");
+    if (!inTabs && a !== $("#back")) {
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        stepAlbumPage(-1);
+        return;
+      }
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        stepAlbumPage(1);
+        return;
+      }
+    } else if (inTabs && e.key === "ArrowDown") {
+      e.preventDefault();
+      $("#album-next").focus();
+      return;
+    }
+  }
+
+  if (view === "hub" && cur === "contact") {
+    const inTabs = a && a.closest && a.closest("#tabs");
+    if (!inTabs && a !== $("#back")) {
+      if (e.key === "ArrowUp") {
+        e.preventDefault();
+        stepContact(-1);
+        return;
+      }
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        stepContact(1);
+        return;
+      }
+    } else if (inTabs && e.key === "ArrowDown") {
+      e.preventDefault();
+      const firstPb = $("#pb-list .pb-entry");
+      if (firstPb) firstPb.focus();
+      return;
+    }
+  }
+
   if (e.key.startsWith("Arrow")) {
     e.preventDefault();
     const d = /Down|Right/.test(e.key) ? 1 : -1;
@@ -111,7 +155,8 @@ addEventListener("keydown", (e) => {
     return;
   }
   if (e.key === "Escape" && view === "hub") {
-    if (cur === "projects" || cur === "skills") switchSectionWithIris(null);
+    if (cur === "projects" || cur === "skills" || cur === "about" || cur === "contact")
+      switchSectionWithIris(null);
     else toTitle();
     return;
   }
@@ -130,7 +175,16 @@ function route() {
   if (SECT[k]) {
     if (view === "hub") {
       if (cur !== k) {
-        if (k === "projects" || cur === "projects" || k === "skills" || cur === "skills")
+        if (
+          k === "projects" ||
+          cur === "projects" ||
+          k === "skills" ||
+          cur === "skills" ||
+          k === "about" ||
+          cur === "about" ||
+          k === "contact" ||
+          cur === "contact"
+        )
           switchSectionWithIris(k);
         else openSection(k);
       }
